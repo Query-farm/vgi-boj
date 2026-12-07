@@ -137,7 +137,18 @@ class DatasetArgs(BaseArgs):
 class DatabaseArgs(BaseArgs):
     """One official database and response language."""
 
-    database: Annotated[str, Arg(0, pattern=DATABASE, doc="Official database code, for example IR01 or FM08.")]
+    database: Annotated[
+        str,
+        Arg(
+            0,
+            pattern=DATABASE,
+            doc=(
+                "Official database code, for example IR01 or FM08. Browse "
+                "boj.main.datasets().database for curated starting points; its source_url links the "
+                "official manual with the complete list."
+            ),
+        ),
+    ]
     language: Annotated[
         str,
         Arg(
@@ -197,7 +208,10 @@ class CodeArgs(DataArgs):
         Arg(
             1,
             arrow_type=pa.list_(pa.string()),
-            doc=("One to 1250 distinct source codes of the same frequency, without the database prefix."),
+            doc=(
+                "One to 1250 distinct source codes of the same frequency from "
+                "boj.main.series(database).series_code, without the database prefix."
+            ),
         ),
     ]
 

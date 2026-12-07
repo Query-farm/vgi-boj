@@ -86,3 +86,16 @@ make check   # everything CI runs: lint, unit tests, SQL tests, metadata lint
 0BSD, see [LICENSE](LICENSE). Written by [Query.Farm](https://query.farm).
 
 Copyright 2026 Query Farm LLC - https://query.farm
+
+### Discover database and series codes
+
+```sql
+SELECT database, name, source_url FROM boj.main.datasets() ORDER BY database;
+SELECT series_code, name FROM boj.main.series('IR01') ORDER BY series_code;
+```
+
+`datasets()` is a curated starting list, not the full database catalog. The
+[official API manual](https://www.stat-search.boj.or.jp/info/api_manual_en.pdf)
+lists all database codes. Pass the `database` value to `series(database)`, then
+copy its `series_code` values into the observation function for that same database
+and frequency. Source codes omit the database prefix.
